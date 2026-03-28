@@ -1,39 +1,4 @@
-on post-fs-data
-# PMK permission
-    mkdir /efs/mc 0770 radio system
-    chown radio system /efs/mc
-    chmod 0770 /efs/mc
-    chown radio system /efs/mc/mc.dat
-    chmod 0640 /efs/mc/mc.dat
-
-# h2k permission
-    mkdir /efs/cpk 0771 radio system
-    chmod 0644 /efs/redata.bin
-    chmod 0644 /efs/cpk/redata.bin
-    chown radio radio /efs/h2k.dat
-    chown radio radio /efs/cpk/h2k.dat
-    chmod 0644 /efs/h2k.dat
-    chmod 0644 /efs/cpk/h2k.dat
-    chown system system /efs/drm/h2k
-
-    restorecon /dev/icd
-    restorecon /dev/icdr
-
-    # Remove symlinks to avoid issues with migrate after nandroid restores
-    rm /data/data/com.android.providers.telephony/databases
-    rm /data/data/com.android.providers.telephony/shared_prefs
-
-    # Symlink directories to access telephony.db and preferred-apn.xml required by cbd
-    symlink /data/user_de/0/com.android.providers.telephony/databases /data/data/com.android.providers.telephony/databases
-    symlink /data/user_de/0/com.android.providers.telephony/shared_prefs /data/data/com.android.providers.telephony/shared_prefs
-
-    # restart RIL <--> modem stack to account for new locations
-    restart cpboot-daemon
-    restart ril-daemon
-
-on boot
-   chown media sdcard_rw /sys/class/power_supply/battery/store_mode
-
+# CBD
 service cpboot-daemon /vendor/bin/cbd -d -txmm626x -bh -mh -p 13
     class main
     user root
