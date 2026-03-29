@@ -4,9 +4,9 @@
 /dev/ump                  0666   system     system
 /dev/ion                  0666   system     system
 /dev/video6               0660   mediacodec      drmrpc
-/dev/video7               0660   mediacodec      drmrpc
-/dev/video8               0660   mediacodec      drmrpc
-/dev/video9               0660   mediacodec      drmrpc
+/dev/video7               0660   media      drmrpc
+/dev/video8               0660   media      drmrpc
+/dev/video9               0660   media      drmrpc
 
 # gscalers
 /dev/video23              0660   media      graphics
@@ -78,4 +78,6 @@
 /dev/mobicore-user        0666   radio     	system
 
 # Secure MEM driver
-/dev/s5p-smem             0660   system     system
+/dev/s5p-smem             0660   media  system
+
+/dev/block/mmcblk0p8      0660   system     system
