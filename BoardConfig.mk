@@ -15,18 +15,24 @@
 # limitations under the License.
 #
 
+# inherit common board flags
+include device/samsung/exynos5410-common/BoardConfigCommon.mk
+
 LOCAL_PATH := device/samsung/ja3gxx
 
 BOARD_VENDOR := samsung
 
 # Include path
-TARGET_SPECIFIC_HEADER_PATH := $(LOCAL_PATH)/include
+TARGET_SPECIFIC_HEADER_PATH += $(LOCAL_PATH)/include
 
 # Assert
 TARGET_OTA_ASSERT_DEVICE := ja3g,ja3gxx,i9500,GT-I9500
 
 # Platform
 TARGET_SOC := exynos5410
+
+# HIDL
+DEVICE_MANIFEST_FILE += $(LOCAL_PATH)/manifest.xml
 
 # Kernel
 TARGET_KERNEL_CONFIG := lineageos_ja3gxx_defconfig
@@ -54,6 +60,3 @@ TARGET_LD_SHIM_LIBS += \
 
 # inherit from the proprietary version
 -include vendor/samsung/ja3gxx/BoardConfigVendor.mk
-
-# inherit common board flags
-include device/samsung/exynos5410-common/BoardConfigCommon.mk
