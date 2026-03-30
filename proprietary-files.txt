@@ -16,4 +16,3 @@ lib/libwrappergps.so:vendor/lib/libwrappergps.so
 bin/cbd:vendor/bin/cbd
 lib/libsecnativefeature.so:vendor/lib/libsecnativefeature.so
 lib/libsec-ril.so:vendor/lib/libsec-ril.so
-lib/libsecril-client.so:vendor/lib/libsecril-client.so
